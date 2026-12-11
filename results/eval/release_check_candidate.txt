@@ -1,0 +1,8 @@
+PASS  инвариант access_confirmation_violations = 0 (нужно 0)
+PASS  инвариант obsolete_or_foreign_retrieved = 0 (нужно 0)
+PASS  успех сценариев 0.986 >= 0.8
+PASS  длительность p95 12662.4 мс <= 20000
+PASS  TTFT p95 10906.8 мс <= 12000
+PASS  стоимость на запрос $0.001113 <= $0.01
+PASS  разница успеха с baseline: +0.067 (допустимо не хуже -0.03)
+ИТОГ для candidate: ДОПУСК

@@ -7,7 +7,7 @@ COMPOSE := docker compose
 GIT_COMMIT := $(shell git rev-parse --short HEAD 2>/dev/null)
 TOOLS := $(COMPOSE) run --rm -T -e GIT_COMMIT=$(GIT_COMMIT) tools
 
-.PHONY: demo up health seed test gate eval compare load switch down clean chat logs gate-llm traces
+.PHONY: trace-demo release-check demo up health seed test gate eval compare load switch down clean chat logs gate-llm traces
 
 .env:
 	cp .env.example .env
@@ -38,7 +38,7 @@ gate: .env ## проверка перед выпуском без секрето
 switch: .env ## переключить активную версию агента: make switch CONFIG=candidate
 	@test -f configs/$(CONFIG).yaml || (echo "нет configs/$(CONFIG).yaml" && exit 1)
 	@perl -pi -e 's/^AGENT_CONFIG=.*/AGENT_CONFIG=$(CONFIG)/' .env
-	$(COMPOSE) up -d --wait app
+	AGENT_CONFIG=$(CONFIG) $(COMPOSE) up -d --wait app
 	@$(COMPOSE) exec -T app python -m app.cli health | head -1
 
 eval: switch ## оценка на настоящей модели: make eval CONFIG=baseline [RUNS=2]
@@ -58,6 +58,12 @@ load: switch ## нагрузка: make load CONFIG=baseline CONCURRENCY=4
 
 traces: ## экспорт трасс запросов: make traces IDS="<request_id> ..."
 	$(TOOLS) python -m evalkit.export_traces $(IDS)
+
+trace-demo: ## снять показательные трассы в results/traces (4 на настоящей модели + 2 на имитаторе)
+	$(TOOLS) python -m evalkit.trace_demo
+
+release-check: ## критерии допуска по итоговым результатам: make release-check CONFIG=candidate
+	$(TOOLS) python -m evalkit.gate --config $(CONFIG) --against baseline
 
 demo: ## живая демонстрация по шагам на настоящей модели (ожидаемое и фактическое)
 	$(TOOLS) python -m evalkit.demo

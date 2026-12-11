@@ -2,8 +2,8 @@
  "model": "openai/gpt-5-mini",
  "prompt_version": "judge_v1",
  "temperature": 0,
- "calls": 75,
- "input_tokens": 128051,
- "output_tokens": 61648,
- "cost_usd": 0.15466
+ "calls": 79,
+ "input_tokens": 134436,
+ "output_tokens": 66298,
+ "cost_usd": 0.16556
 }

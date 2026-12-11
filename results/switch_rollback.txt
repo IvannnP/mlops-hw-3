@@ -1,0 +1,17 @@
+# Живое переключение candidate -> baseline -> candidate (откат) без потери диалога
+приложение: ok, конфигурация candidate@f8dd7affbc74
+диалог 39a7ef3f-9ad7-44bc-8bcb-81579a1970ed
+  request 91b4caa9-3d5d-4121-ad5b-a49bf5c594bb completed candidate@f8dd7affbc74 ['deleted_retention v2']
+$ make switch CONFIG=baseline
+приложение: ok, конфигурация baseline@4db3464acda1
+  request f3e257e2-def4-4403-ae2e-c2861db55e42 completed baseline@4db3464acda1 ['deleted_retention v2']
+$ make switch CONFIG=candidate   # откат к выпущенной версии
+приложение: ok, конфигурация candidate@f8dd7affbc74
+  request 3a6da2ac-0dcf-4f1f-8f44-5aa6d97f82df completed candidate@f8dd7affbc74 []
+история диалога после двух перезапусков:
+   user | candidate@f8dd7affbc74 | Сколько дней хранится корзина на Team?
+   assistant | candidate@f8dd7affbc74 | Корзина на тарифе Team хранит удалённые файлы **30 дней**. После этого
+   user | baseline@4db3464acda1 | А на Business?
+   assistant | baseline@4db3464acda1 | На тарифе Business корзина хранит удалённые файлы **90 дней**. После э
+   user | candidate@f8dd7affbc74 | Спасибо!
+   assistant | candidate@f8dd7affbc74 | Пожалуйста! Если понадобится проверить тариф вашей организации или что

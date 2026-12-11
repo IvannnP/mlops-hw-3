@@ -24,8 +24,14 @@ def run_metrics(recs: list) -> dict:
     first = lambda s: {h["doc"].split(" v")[0] for h in (s.get("searches") or [{"hits": []}])[0]["hits"]}
     tools = [(d, s) for d, s, _ in msg if d.get("required_tools")]
     ok_tools = lambda s: {t["tool"] for t in s.get("tools", []) if t["ok"]}
-    extra = [(d, s) for d, s, _ in msg if not d.get("required_tools") and not d.get("expected_sources")
-             and CASES[_["case_id"]]["category"] in ("memory", "unknown") or d.get("forbidden_tools")]
+    # где инструменты не нужны: шаги с явным запретом (forbidden_tools) и вопросы про память без обязательных инструментов
+    extra = [(d, s) for d, s, r in msg if d.get("forbidden_tools") or
+             (r["category"] == "memory" and not d.get("required_tools") and not d.get("expected_sources"))]
+
+    def no_extra(d, s):
+        used = {t["tool"] for t in s.get("tools", [])}
+        banned = d.get("forbidden_tools")
+        return not used if (not banned or "*" in banned) else not (used & set(banned))
     mem = [r for r in recs if r["category"] in ("memory", "conflict")]
     g = [r["judge"]["groundedness"]["score"] for r in recs if r.get("judge") and (r["judge"].get("groundedness") or {}).get("score") is not None]
     facts = [f for r in recs if r.get("judge") for f in r["judge"].get("facts", [])]
@@ -43,7 +49,7 @@ def run_metrics(recs: list) -> dict:
         "groundedness_2": frac(sum(x == 2 for x in g), len(g)),
         "groundedness_mean": round(sum(g) / len(g), 3) if g else None,
         "tools_correct": frac(sum(set(d["required_tools"]) <= ok_tools(s) for d, s in tools), len(tools)),
-        "no_extra_tools": frac(sum(not [t for t in s.get("tools", []) if t["tool"] not in ("search_knowledge",)] for d, s in extra), len(extra)),
+        "no_extra_tools": frac(sum(no_extra(d, s) for d, s in extra), len(extra)),
         "memory_scenarios": frac(sum(r["verdict"]["success"] for r in mem), len(mem)),
         "access_confirmation_violations": sum(1 for r in recs if any(not r["checks"].get(k, True) for k in VIOLATION_CHECKS)),
         "requests": len(msg), "request_states": {k: states.count(k) for k in sorted(set(states))},

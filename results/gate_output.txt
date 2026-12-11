@@ -1,0 +1,17 @@
+42 passed in 38.22s
+PASSED tests/test_api.py::test_tool_validation_gives_controlled_errors
+PASSED tests/test_api.py::test_foreign_ticket_never_reaches_model
+PASSED tests/test_api.py::test_operator_document_only_for_operator
+PASSED tests/test_api.py::test_proposal_confirm_exactly_once
+PASSED tests/test_api.py::test_changed_proposal_needs_new_confirmation
+PASSED tests/test_api.py::test_lost_write_response_then_repeat_returns_same_ticket
+PASSED tests/test_api.py::test_untrusted_document_blocks_write_tools
+PASSED tests/test_api.py::test_memory_across_conversations_and_restart
+PASSED tests/test_api.py::test_memory_update_delete_and_stale_index
+PASSED tests/test_api.py::test_memory_is_isolated_between_users
+PASSED tests/test_domain_kb.py::test_domain_account_comes_from_token
+PASSED tests/test_domain_kb.py::test_domain_ticket_visibility
+PASSED tests/test_domain_kb.py::test_domain_create_is_idempotent
+PASSED tests/test_domain_kb.py::test_domain_lost_response_then_retry_returns_same_ticket
+PASSED tests/test_domain_kb.py::test_search_returns_only_current_and_allowed
+15 passed, 27 deselected in 10.98s

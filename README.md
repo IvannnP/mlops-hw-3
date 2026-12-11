@@ -17,7 +17,7 @@
 
 - Docker + Docker Compose v2, `make`. Больше на хосте ничего не ставится.
 - Ключ OpenRouter — только для `make eval`, `make load`, `make gate-llm` и живого чата. Для `make test` не нужен.
-- Проверял на MacBook (arm64, 8 CPU, Docker с 12 ГБ памяти). Образ ~1.5 ГБ (внутри модель эмбеддингов), сборка первый раз минут 5–10.
+- Проверял на MacBook (arm64, 8 CPU, Docker с 12 ГБ памяти). Образ ~1.1 ГБ (внутри модель эмбеддингов), первая сборка минут 10.
 
 Модель: `anthropic/claude-haiku-5.5` через OpenRouter. От модели нужно: потоковый ответ, штатный вызов инструментов (tools), контекст от 16k токенов. Можно поставить любую другую с теми же возможностями — в `configs/common.yaml` (`llm.model`). Свой сервер модели тоже подойдёт, если он OpenAI-совместимый: поменять `LLM_BASE_URL` в `.env`.
 
@@ -48,6 +48,9 @@ make chat USER_ID=alice     # простой клиент в терминале
 | `make eval CONFIG=baseline` | Переключает на версию, гоняет 24 eval + 13 своих сценариев по 2 раза на настоящей модели, потом судья. Результат в `results/eval/baseline/` |
 | `make compare` | Таблица baseline против candidate → `results/eval/compare.md` |
 | `make gate-llm CONFIG=candidate` | Ручной этап с настоящей LLM: компактный набор + критерии из `configs/release_gate.yaml` |
+| `make release-check CONFIG=candidate` | Критерии допуска по уже сохранённым итоговым результатам, со сравнением с baseline |
+| `make demo` | Живая демонстрация по шагам на настоящей модели, см. [DEMO.md](DEMO.md) |
+| `make trace-demo` | Снять показательные трассы в `results/traces/` |
 | `make load CONFIG=baseline CONCURRENCY=4` | Нагрузка: 3 запроса прогрева + 30 на заданном параллелизме → `results/load/` |
 | `make traces IDS="<request_id>=имя"` | Экспорт трасс в `results/traces/` |
 | `make down` | Останавливает контейнеры, данные остаются |

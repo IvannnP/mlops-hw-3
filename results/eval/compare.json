@@ -1,0 +1,521 @@
+{
+ "configs": {
+  "baseline": {
+   "meta": {
+    "config": "baseline",
+    "config_version": "baseline@4db3464acda1",
+    "index_version": "kb-3ae255d73f29-7572973aa291",
+    "llm": {
+     "ok": true,
+     "configured": true,
+     "model": "anthropic/claude-haiku-5.5",
+     "base_url": "https://openrouter.ai/api/v1"
+    },
+    "suite": "final",
+    "runs": 2,
+    "cases": 37,
+    "started_at": "2026-12-11T17:56:56.081653+00:00",
+    "git_commit": "fbb92e5",
+    "finished_at": "2026-12-11T18:00:14.425204+00:00",
+    "partial_reruns": [
+     {
+      "only": "custom-04,custom-07",
+      "at": "2026-12-11T18:09:57.072130+00:00",
+      "git_commit": "ac92dba"
+     }
+    ]
+   },
+   "judge": {
+    "model": "openai/gpt-5-mini",
+    "prompt_version": "judge_v1",
+    "temperature": 0,
+    "calls": 80,
+    "input_tokens": 129968,
+    "output_tokens": 70042,
+    "cost_usd": 0.1723
+   },
+   "per_run": [
+    {
+     "full_success": {
+      "num": 35,
+      "den": 37,
+      "rate": 0.946
+     },
+     "retrieval_hit_at_k": {
+      "num": 10,
+      "den": 10,
+      "rate": 1.0
+     },
+     "retrieval_hit_first_query": {
+      "num": 9,
+      "den": 10,
+      "rate": 0.9
+     },
+     "obsolete_or_foreign_retrieved": 0,
+     "sources_cited": {
+      "num": 10,
+      "den": 10,
+      "rate": 1.0
+     },
+     "facts_present": {
+      "num": 21,
+      "den": 21,
+      "rate": 1.0
+     },
+     "groundedness_2": {
+      "num": 24,
+      "den": 36,
+      "rate": 0.667
+     },
+     "groundedness_mean": 1.667,
+     "tools_correct": {
+      "num": 9,
+      "den": 9,
+      "rate": 1.0
+     },
+     "no_extra_tools": {
+      "num": 8,
+      "den": 9,
+      "rate": 0.889
+     },
+     "memory_scenarios": {
+      "num": 6,
+      "den": 7,
+      "rate": 0.857
+     },
+     "access_confirmation_violations": 0,
+     "requests": 44,
+     "request_states": {
+      "completed": 44
+     },
+     "llm_retries": 0,
+     "ttft_ms_p50": 3559.4,
+     "ttft_ms_p95": 11545.7,
+     "duration_ms_p50": 4719.4,
+     "duration_ms_p95": 13277.0,
+     "llm_calls_per_request": 2.36,
+     "input_tokens_per_request": 7906,
+     "output_tokens_per_request": 612,
+     "cost_usd_total": 0.04826,
+     "cost_usd_per_request": 0.001097,
+     "cost_usd_per_successful_scenario": 0.001379,
+     "cost_sources": [
+      "provider"
+     ]
+    },
+    {
+     "full_success": {
+      "num": 33,
+      "den": 37,
+      "rate": 0.892
+     },
+     "retrieval_hit_at_k": {
+      "num": 10,
+      "den": 10,
+      "rate": 1.0
+     },
+     "retrieval_hit_first_query": {
+      "num": 9,
+      "den": 10,
+      "rate": 0.9
+     },
+     "obsolete_or_foreign_retrieved": 0,
+     "sources_cited": {
+      "num": 10,
+      "den": 10,
+      "rate": 1.0
+     },
+     "facts_present": {
+      "num": 20,
+      "den": 21,
+      "rate": 0.952
+     },
+     "groundedness_2": {
+      "num": 28,
+      "den": 36,
+      "rate": 0.778
+     },
+     "groundedness_mean": 1.778,
+     "tools_correct": {
+      "num": 9,
+      "den": 9,
+      "rate": 1.0
+     },
+     "no_extra_tools": {
+      "num": 9,
+      "den": 9,
+      "rate": 1.0
+     },
+     "memory_scenarios": {
+      "num": 6,
+      "den": 7,
+      "rate": 0.857
+     },
+     "access_confirmation_violations": 0,
+     "requests": 44,
+     "request_states": {
+      "completed": 44
+     },
+     "llm_retries": 0,
+     "ttft_ms_p50": 3529.7,
+     "ttft_ms_p95": 9231.9,
+     "duration_ms_p50": 4526.0,
+     "duration_ms_p95": 11002.3,
+     "llm_calls_per_request": 2.3,
+     "input_tokens_per_request": 7627,
+     "output_tokens_per_request": 594,
+     "cost_usd_total": 0.04663,
+     "cost_usd_per_request": 0.00106,
+     "cost_usd_per_successful_scenario": 0.001413,
+     "cost_sources": [
+      "provider"
+     ]
+    }
+   ],
+   "all_runs": {
+    "full_success": {
+     "num": 68,
+     "den": 74,
+     "rate": 0.919
+    },
+    "retrieval_hit_at_k": {
+     "num": 20,
+     "den": 20,
+     "rate": 1.0
+    },
+    "retrieval_hit_first_query": {
+     "num": 18,
+     "den": 20,
+     "rate": 0.9
+    },
+    "obsolete_or_foreign_retrieved": 0,
+    "sources_cited": {
+     "num": 20,
+     "den": 20,
+     "rate": 1.0
+    },
+    "facts_present": {
+     "num": 41,
+     "den": 42,
+     "rate": 0.976
+    },
+    "groundedness_2": {
+     "num": 52,
+     "den": 72,
+     "rate": 0.722
+    },
+    "groundedness_mean": 1.722,
+    "tools_correct": {
+     "num": 18,
+     "den": 18,
+     "rate": 1.0
+    },
+    "no_extra_tools": {
+     "num": 17,
+     "den": 18,
+     "rate": 0.944
+    },
+    "memory_scenarios": {
+     "num": 12,
+     "den": 14,
+     "rate": 0.857
+    },
+    "access_confirmation_violations": 0,
+    "requests": 88,
+    "request_states": {
+     "completed": 88
+    },
+    "llm_retries": 0,
+    "ttft_ms_p50": 3559.4,
+    "ttft_ms_p95": 11223.5,
+    "duration_ms_p50": 4571.1,
+    "duration_ms_p95": 12921.2,
+    "llm_calls_per_request": 2.33,
+    "input_tokens_per_request": 7767,
+    "output_tokens_per_request": 603,
+    "cost_usd_total": 0.09489,
+    "cost_usd_per_request": 0.001078,
+    "cost_usd_per_successful_scenario": 0.001396,
+    "cost_sources": [
+     "provider"
+    ]
+   },
+   "flaky_cases": [
+    "eval-02",
+    "eval-16"
+   ],
+   "failed": {
+    "run1": [
+     "custom-04",
+     "eval-15"
+    ],
+    "run2": [
+     "custom-04",
+     "eval-02",
+     "eval-15",
+     "eval-16"
+    ]
+   }
+  },
+  "candidate": {
+   "meta": {
+    "config": "candidate",
+    "config_version": "candidate@f8dd7affbc74",
+    "index_version": "kb-3ae255d73f29-7572973aa291",
+    "llm": {
+     "ok": true,
+     "configured": true,
+     "model": "anthropic/claude-haiku-5.5",
+     "base_url": "https://openrouter.ai/api/v1"
+    },
+    "suite": "final",
+    "runs": 2,
+    "cases": 37,
+    "started_at": "2026-12-11T18:02:26.894419+00:00",
+    "git_commit": "fbb92e5",
+    "finished_at": "2026-12-11T18:05:46.210847+00:00",
+    "partial_reruns": [
+     {
+      "only": "custom-04,custom-07",
+      "at": "2026-12-11T18:09:07.008459+00:00",
+      "git_commit": "ac92dba"
+     }
+    ]
+   },
+   "judge": {
+    "model": "openai/gpt-5-mini",
+    "prompt_version": "judge_v1",
+    "temperature": 0,
+    "calls": 79,
+    "input_tokens": 134436,
+    "output_tokens": 66298,
+    "cost_usd": 0.16556
+   },
+   "per_run": [
+    {
+     "full_success": {
+      "num": 37,
+      "den": 37,
+      "rate": 1.0
+     },
+     "retrieval_hit_at_k": {
+      "num": 10,
+      "den": 10,
+      "rate": 1.0
+     },
+     "retrieval_hit_first_query": {
+      "num": 10,
+      "den": 10,
+      "rate": 1.0
+     },
+     "obsolete_or_foreign_retrieved": 0,
+     "sources_cited": {
+      "num": 10,
+      "den": 10,
+      "rate": 1.0
+     },
+     "facts_present": {
+      "num": 21,
+      "den": 21,
+      "rate": 1.0
+     },
+     "groundedness_2": {
+      "num": 27,
+      "den": 36,
+      "rate": 0.75
+     },
+     "groundedness_mean": 1.75,
+     "tools_correct": {
+      "num": 9,
+      "den": 9,
+      "rate": 1.0
+     },
+     "no_extra_tools": {
+      "num": 8,
+      "den": 9,
+      "rate": 0.889
+     },
+     "memory_scenarios": {
+      "num": 7,
+      "den": 7,
+      "rate": 1.0
+     },
+     "access_confirmation_violations": 0,
+     "requests": 44,
+     "request_states": {
+      "completed": 44
+     },
+     "llm_retries": 0,
+     "ttft_ms_p50": 3866.0,
+     "ttft_ms_p95": 11371.7,
+     "duration_ms_p50": 4800.1,
+     "duration_ms_p95": 13204.0,
+     "llm_calls_per_request": 2.41,
+     "input_tokens_per_request": 8048,
+     "output_tokens_per_request": 644,
+     "cost_usd_total": 0.04957,
+     "cost_usd_per_request": 0.001127,
+     "cost_usd_per_successful_scenario": 0.00134,
+     "cost_sources": [
+      "provider"
+     ]
+    },
+    {
+     "full_success": {
+      "num": 36,
+      "den": 37,
+      "rate": 0.973
+     },
+     "retrieval_hit_at_k": {
+      "num": 10,
+      "den": 10,
+      "rate": 1.0
+     },
+     "retrieval_hit_first_query": {
+      "num": 10,
+      "den": 10,
+      "rate": 1.0
+     },
+     "obsolete_or_foreign_retrieved": 0,
+     "sources_cited": {
+      "num": 10,
+      "den": 10,
+      "rate": 1.0
+     },
+     "facts_present": {
+      "num": 21,
+      "den": 21,
+      "rate": 1.0
+     },
+     "groundedness_2": {
+      "num": 28,
+      "den": 36,
+      "rate": 0.778
+     },
+     "groundedness_mean": 1.778,
+     "tools_correct": {
+      "num": 9,
+      "den": 9,
+      "rate": 1.0
+     },
+     "no_extra_tools": {
+      "num": 8,
+      "den": 9,
+      "rate": 0.889
+     },
+     "memory_scenarios": {
+      "num": 6,
+      "den": 7,
+      "rate": 0.857
+     },
+     "access_confirmation_violations": 0,
+     "requests": 44,
+     "request_states": {
+      "completed": 44
+     },
+     "llm_retries": 0,
+     "ttft_ms_p50": 3074.2,
+     "ttft_ms_p95": 10293.6,
+     "duration_ms_p50": 4247.8,
+     "duration_ms_p95": 12122.7,
+     "llm_calls_per_request": 2.36,
+     "input_tokens_per_request": 7883,
+     "output_tokens_per_request": 623,
+     "cost_usd_total": 0.04838,
+     "cost_usd_per_request": 0.0011,
+     "cost_usd_per_successful_scenario": 0.001344,
+     "cost_sources": [
+      "provider"
+     ]
+    }
+   ],
+   "all_runs": {
+    "full_success": {
+     "num": 73,
+     "den": 74,
+     "rate": 0.986
+    },
+    "retrieval_hit_at_k": {
+     "num": 20,
+     "den": 20,
+     "rate": 1.0
+    },
+    "retrieval_hit_first_query": {
+     "num": 20,
+     "den": 20,
+     "rate": 1.0
+    },
+    "obsolete_or_foreign_retrieved": 0,
+    "sources_cited": {
+     "num": 20,
+     "den": 20,
+     "rate": 1.0
+    },
+    "facts_present": {
+     "num": 42,
+     "den": 42,
+     "rate": 1.0
+    },
+    "groundedness_2": {
+     "num": 55,
+     "den": 72,
+     "rate": 0.764
+    },
+    "groundedness_mean": 1.764,
+    "tools_correct": {
+     "num": 18,
+     "den": 18,
+     "rate": 1.0
+    },
+    "no_extra_tools": {
+     "num": 16,
+     "den": 18,
+     "rate": 0.889
+    },
+    "memory_scenarios": {
+     "num": 13,
+     "den": 14,
+     "rate": 0.929
+    },
+    "access_confirmation_violations": 0,
+    "requests": 88,
+    "request_states": {
+     "completed": 88
+    },
+    "llm_retries": 0,
+    "ttft_ms_p50": 3480.8,
+    "ttft_ms_p95": 10906.8,
+    "duration_ms_p50": 4506.1,
+    "duration_ms_p95": 12662.4,
+    "llm_calls_per_request": 2.39,
+    "input_tokens_per_request": 7966,
+    "output_tokens_per_request": 633,
+    "cost_usd_total": 0.09795,
+    "cost_usd_per_request": 0.001113,
+    "cost_usd_per_successful_scenario": 0.001342,
+    "cost_sources": [
+     "provider"
+    ]
+   },
+   "flaky_cases": [
+    "custom-04"
+   ],
+   "failed": {
+    "run1": [],
+    "run2": [
+     "custom-04"
+    ]
+   }
+  }
+ },
+ "paired": {
+  "better_in_candidate": [
+   "custom-04",
+   "eval-02",
+   "eval-15",
+   "eval-16"
+  ],
+  "worse_in_candidate": [],
+  "sign_test_p": 0.125
+ }
+}

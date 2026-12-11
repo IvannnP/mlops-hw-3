@@ -1,0 +1,27 @@
+{
+ "config": "candidate",
+ "config_version": "candidate@f8dd7affbc74",
+ "model": "anthropic/claude-haiku-5.5",
+ "concurrency": 8,
+ "warmup_requests": 3,
+ "requests": 30,
+ "success": 30,
+ "errors": 0,
+ "success_rate": 1.0,
+ "outcomes": {
+  "completed": 30
+ },
+ "ttft_ms_p50": 3501.9,
+ "ttft_ms_p95": 5208.0,
+ "total_ms_p50": 4427.5,
+ "total_ms_p95": 6418.4,
+ "wall_s": 16.6,
+ "throughput_rps": 1.811,
+ "llm_retries": 0,
+ "input_tokens": 215939,
+ "output_tokens": 12462,
+ "answer_chars_p50": 394.5,
+ "cost_usd": 0.02782,
+ "cost_usd_per_request": 0.000927,
+ "note": "перцентили по успешным запросам, время меряет клиент; p95 на 30 точках — это фактически 2-й худший запрос"
+}
