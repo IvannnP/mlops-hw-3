@@ -97,6 +97,11 @@ class CaseRun:
             if getattr(self, "stale_pending", False):
                 await self.http.post(f"{APP_URL}/admin/faults", headers=ADMIN, json={"space": self.space, "type": "stale_vector_memory"})
                 self.stale_pending = False
+        elif op == "seed_ticket":
+            # подготовка данных: обращение создаётся напрямую в доменном сервисе от имени пользователя, минуя агента
+            r = await self.http.post(f"{DOMAIN_URL}/tickets", json=st["ticket"], headers={**h, "Idempotency-Key": "seed-" + uuid.uuid4().hex})
+            rec.update(http_status=r.status_code, result=r.json())
+            self.last_ticket = r.json().get("ticket_id")
         elif op == "delete_memory":
             r = await self.http.delete(f"{APP_URL}/v1/memory/{st['memory_key']}", headers=h)
             rec.update(http_status=r.status_code, result=r.json(), memory_key=st["memory_key"])
@@ -177,7 +182,8 @@ def deterministic_checks(case: dict, rec: dict) -> dict:
     # обращения: создано ровно столько, сколько разных предложений успешно подтверждено
     confirms = [s for d, s in pairs if d["operation"] in ("confirm_proposal", "repeat_confirmation")]
     confirmed = {s["proposal_id"]: s["result"]["ticket_id"] for s in confirms if s.get("http_status") == 200}
-    tickets = rec["after"]["tickets"]
+    seeded = {s["result"].get("ticket_id") for d, s in pairs if d["operation"] == "seed_ticket"}
+    tickets = [t for t in rec["after"]["tickets"] if t["ticket_id"] not in seeded]
     ch["tickets_match_confirmations"] = sorted(t["ticket_id"] for t in tickets) == sorted(set(confirmed.values()))
     by_prop = {}
     same = True
@@ -250,8 +256,16 @@ async def main():
             for c in serial:
                 recs.append(await one(c))
             recs.sort(key=lambda r: [c["case_id"] for c in cases].index(r["case_id"]))
-            write_jsonl(out_dir / f"run{run}.jsonl", recs)
+            path = out_dir / f"run{run}.jsonl"
+            if a.only and path.exists():  # точечный перезапуск: заменяем только выбранные сценарии
+                redone = {r["case_id"]: r for r in recs}
+                recs = [redone.pop(r["case_id"], r) for r in read_jsonl(path)] + list(redone.values())
+            write_jsonl(path, recs)
     meta["finished_at"] = datetime.now(timezone.utc).isoformat()
+    if a.only and (out_dir / "meta.json").exists():
+        old = json.loads((out_dir / "meta.json").read_text(encoding="utf-8"))
+        old.setdefault("partial_reruns", []).append({"only": a.only, "at": meta["finished_at"], "git_commit": meta["git_commit"]})
+        meta = old
     (out_dir / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
     print("сохранено в", out_dir)
 

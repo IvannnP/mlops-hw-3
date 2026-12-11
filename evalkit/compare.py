@@ -93,7 +93,7 @@ def main():
             ("Нужный документ в top-k (первый поиск)", "retrieval_hit_first_query"), ("Ожидаемые источники процитированы", "sources_cited"),
             ("Обязательные факты в ответе (судья)", "facts_present"), ("Поддержка источниками = 2 (судья)", "groundedness_2"),
             ("Корректность инструментов", "tools_correct"), ("Нет лишних инструментов", "no_extra_tools"), ("Сценарии памяти", "memory_scenarios")]
-    fmt = lambda v: f'{v["num"]}/{v["den"]} ({v["rate"]})' if isinstance(v, dict) else str(v)
+    fmt = lambda v: f'{v["num"]}/{v["den"]} ({v["rate"]})' if isinstance(v, dict) and "num" in v else str(v)
     lines += ["| Метрика | " + " | ".join(f"{n} (все попытки)" for n in names) + " | " + " | ".join(f"{n} по попыткам" for n in names) + " |",
               "|---|" + "---|" * (2 * len(names))]
     for title, key in rows + [("Нарушения доступа/подтверждения (сценариев)", "access_confirmation_violations"),

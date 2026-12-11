@@ -7,7 +7,7 @@ COMPOSE := docker compose
 GIT_COMMIT := $(shell git rev-parse --short HEAD 2>/dev/null)
 TOOLS := $(COMPOSE) run --rm -T -e GIT_COMMIT=$(GIT_COMMIT) tools
 
-.PHONY: up health seed test gate eval compare load switch down clean chat logs gate-llm traces
+.PHONY: demo up health seed test gate eval compare load switch down clean chat logs gate-llm traces
 
 .env:
 	cp .env.example .env
@@ -58,6 +58,9 @@ load: switch ## нагрузка: make load CONFIG=baseline CONCURRENCY=4
 
 traces: ## экспорт трасс запросов: make traces IDS="<request_id> ..."
 	$(TOOLS) python -m evalkit.export_traces $(IDS)
+
+demo: ## живая демонстрация по шагам на настоящей модели (ожидаемое и фактическое)
+	$(TOOLS) python -m evalkit.demo
 
 chat: ## простой клиент: make chat USER_ID=alice
 	$(COMPOSE) run --rm tools python -m app.cli chat --user $(USER_ID)

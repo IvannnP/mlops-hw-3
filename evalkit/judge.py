@@ -90,6 +90,7 @@ async def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", required=True)
     ap.add_argument("--tag", default="")
+    ap.add_argument("--only", default="", help="переоценить только эти сценарии, остальные оценки оставить как есть")
     a = ap.parse_args()
     key = os.environ.get("LLM_API_KEY") or os.environ.get("OPENROUTER_API_KEY")
     if not key:
@@ -101,8 +102,13 @@ async def main():
     async with httpx.AsyncClient(timeout=120) as http:
         for path in sorted(d.glob("run*.jsonl")):
             recs = read_jsonl(path)
+            kept = {}
+            if a.only and (d / f"judged_{path.name}").exists():
+                kept = {r["case_id"]: r for r in read_jsonl(d / f"judged_{path.name}") if r["case_id"] not in a.only.split(",")}
 
             async def one(rec):
+                if rec["case_id"] in kept:
+                    return kept[rec["case_id"]]
                 async with sem:
                     case = CASES[rec["case_id"]]
                     j = await judge_one(http, key, case, rec, usage)
@@ -112,6 +118,10 @@ async def main():
             ok = sum(1 for r in judged if r["verdict"]["success"])
             print(f"{path.name}: успешных сценариев {ok}/{len(judged)}")
     usage["cost_usd"] = round(usage["cost_usd"], 5)
+    if a.only and (d / "judge_meta.json").exists():  # затраты точечной переоценки прибавляем к прежним
+        old = json.loads((d / "judge_meta.json").read_text(encoding="utf-8"))
+        for k in ("calls", "input_tokens", "output_tokens", "cost_usd"):
+            usage[k] = round(old[k] + usage[k], 5)
     (d / "judge_meta.json").write_text(json.dumps(usage, ensure_ascii=False, indent=1), encoding="utf-8")
     print("затраты судьи:", usage)
 
