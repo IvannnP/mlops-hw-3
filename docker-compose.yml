@@ -1,0 +1,96 @@
+name: mlops-hw3
+
+x-image: &image
+  image: mlops-hw3:local
+  build: .
+
+x-env: &env
+  DATABASE_URL: postgresql://agent:agent@postgres:5432/agent
+  QDRANT_URL: http://qdrant:6333
+  QDRANT_PREFIX: nimbus_
+  DOMAIN_URL: http://domain:8090
+  APP_URL: http://app:8080
+  MOCK_LLM_URL: http://mock-llm:9100
+  LLM_BASE_URL: ${LLM_BASE_URL:-https://openrouter.ai/api/v1}
+  LLM_API_KEY: ${OPENROUTER_API_KEY:-}
+  AGENT_CONFIG: ${AGENT_CONFIG:-baseline}
+  OTLP_ENDPOINT: http://jaeger:4318
+  TRACE_UI_URL: http://jaeger:16686
+  ADMIN_TOKEN: ${ADMIN_TOKEN:-}
+  ENABLE_TEST_ADMIN: ${ENABLE_TEST_ADMIN:-0}
+  TOKEN_ALICE: ${TOKEN_ALICE:-}
+  TOKEN_ANTON: ${TOKEN_ANTON:-}
+  TOKEN_OLGA: ${TOKEN_OLGA:-}
+  TOKEN_BORIS: ${TOKEN_BORIS:-}
+
+services:
+  postgres:            # диалоги, сообщения, запросы, память (источник истины), тексты документов, трассы
+    image: postgres:16.6-alpine
+    environment: {POSTGRES_USER: agent, POSTGRES_PASSWORD: agent, POSTGRES_DB: agent}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agent -d agent"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  qdrant:              # векторные индексы: фрагменты базы знаний и память
+    image: qdrant/qdrant:v1.12.4
+    volumes: [qdrant:/qdrant/storage]
+
+  jaeger:              # просмотр трасс (OTLP на 4318, UI на 16686)
+    image: jaegertracing/all-in-one:1.62.0
+    user: root
+    environment:
+      COLLECTOR_OTLP_ENABLED: "true"
+      SPAN_STORAGE_TYPE: badger
+      BADGER_EPHEMERAL: "false"
+      BADGER_DIRECTORY_VALUE: /badger/data
+      BADGER_DIRECTORY_KEY: /badger/key
+    volumes: [jaeger:/badger]
+    ports: ["${JAEGER_PORT:-16686}:16686"]
+
+  domain:              # отдельный HTTP-сервис предметной области (своё хранилище SQLite)
+    <<: *image
+    command: uvicorn domain_service.main:create_app --factory --host 0.0.0.0 --port 8090
+    environment: *env
+    volumes: [domain:/data]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8090/health', timeout=2)"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  mock-llm:            # управляемый имитатор LLM для проверок без платных вызовов
+    <<: *image
+    command: uvicorn app.mock_llm:app --host 0.0.0.0 --port 9100
+    environment: *env
+
+  app:
+    <<: *image
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8080
+    environment: *env
+    restart: unless-stopped
+    depends_on:
+      postgres: {condition: service_healthy}
+      domain: {condition: service_healthy}
+      qdrant: {condition: service_started}
+      jaeger: {condition: service_started}
+    ports: ["${APP_PORT:-8088}:8080"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8080/docs', timeout=2)"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+
+  tools:               # одноразовые команды: тесты, оценка, нагрузка, CLI
+    <<: *image
+    profiles: [tools]
+    environment: *env
+    volumes: [./results:/srv/results]
+
+volumes:
+  pgdata:
+  qdrant:
+  jaeger:
+  domain:

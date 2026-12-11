@@ -1,0 +1,12 @@
+fastapi
+uvicorn[standard]
+httpx
+asyncpg
+qdrant-client
+fastembed
+pyyaml
+pydantic
+jsonschema
+opentelemetry-sdk
+opentelemetry-exporter-otlp-proto-http
+pytest

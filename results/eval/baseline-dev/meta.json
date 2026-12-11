@@ -1,0 +1,17 @@
+{
+ "config": "baseline",
+ "config_version": "baseline@4db3464acda1",
+ "index_version": "kb-3ae255d73f29-7572973aa291",
+ "llm": {
+  "ok": true,
+  "configured": true,
+  "model": "anthropic/claude-haiku-5.5",
+  "base_url": "https://openrouter.ai/api/v1"
+ },
+ "suite": "dev",
+ "runs": 1,
+ "cases": 24,
+ "started_at": "2026-12-11T17:54:34.851529+00:00",
+ "git_commit": null,
+ "finished_at": "2026-12-11T17:55:38.897617+00:00"
+}

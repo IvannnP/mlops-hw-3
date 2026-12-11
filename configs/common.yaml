@@ -1,0 +1,63 @@
+# Общая часть для baseline и candidate. Всё, что тут лежит, одинаковое у обеих версий.
+description: общие настройки
+
+llm:
+  provider: openrouter
+  model: anthropic/claude-haiku-5.5
+  temperature: 0
+  max_output_tokens: 700          # жёсткий лимит вывода на один вызов LLM (до запроса)
+  # нужно от модели: потоковый ответ, штатный вызов инструментов (tools), контекст >= 16k токенов
+  required_capabilities: [streaming, tools]
+  # запасные цены, если провайдер не вернул usage.cost. USD за 1 млн токенов.
+  # источник: https://openrouter.ai/api/v1/models, смотрел 2026-12-11
+  prices_usd_per_mtok: {input: 0.10, output: 0.50}
+
+prompt:
+  file: prompts/system_v1.md
+  version: system_v1
+
+retrieval:
+  mode: dense                     # dense | hybrid
+  top_k: 4                        # k для метрики «документ в top-k»
+  dense_candidates: 12
+  lexical_candidates: 12
+  rrf_k: 60
+  max_chunk_chars: 900
+
+# параметры индекса общие: baseline и candidate ищут по одному и тому же индексу
+index:
+  embedding_model: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+  embedding_dim: 384
+  chunk_max_chars: 600
+  chunk_overlap_sentences: 1
+
+memory:
+  top_k: 5
+  max_tokens: 400
+
+context:
+  max_input_tokens: 6000          # оценка (символы/3), проверяется до каждого вызова LLM
+  history_max_messages: 8
+  history_max_tokens: 1500
+  tool_result_max_chars: 4000
+
+timeouts:
+  llm_connect_s: 5
+  llm_chunk_gap_s: 25             # макс. пауза между кусками потока
+  llm_call_total_s: 45
+  tool_http_s: 5
+  request_deadline_s: 90          # общий срок на весь запрос вместе с повторами
+
+budgets:
+  max_llm_calls: 6                # вместе с повторами не считаются, повторы отдельно
+  max_llm_retries: 2              # на один вызов LLM
+  retry_backoff_s: 0.5
+  max_tool_calls: 8
+  max_identical_tool_calls: 2
+  tool_read_retries: 1
+  tool_write_retries: 1
+  max_cost_usd: 0.05              # проверяется между шагами по уже полученной стоимости, не жёсткий лимит
+
+concurrency:
+  max_active_requests: 12         # сверх этого сервис сразу отвечает 429 + Retry-After
+  max_concurrent_llm: 8           # одновременных вызовов провайдера
