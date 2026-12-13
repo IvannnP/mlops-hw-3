@@ -1,4 +1,4 @@
-docker compose run --rm -T -e GIT_COMMIT=ac92dba tools python -m evalkit.demo
+docker compose run --rm -T -e GIT_COMMIT=eee24ec tools python -m evalkit.demo
 активная версия: candidate@f8dd7affbc74, пространство демо: demo-70987b7d
 
 [alice] Сколько дней хранится корзина на Team?

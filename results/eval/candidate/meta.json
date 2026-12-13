@@ -12,13 +12,13 @@
  "runs": 2,
  "cases": 37,
  "started_at": "2026-12-11T18:02:26.894419+00:00",
- "git_commit": "fbb92e5",
+ "git_commit": "cc2d250",
  "finished_at": "2026-12-11T18:05:46.210847+00:00",
  "partial_reruns": [
   {
    "only": "custom-04,custom-07",
    "at": "2026-12-11T18:09:07.008459+00:00",
-   "git_commit": "ac92dba"
+   "git_commit": "eee24ec"
   }
  ]
 }
