@@ -197,3 +197,22 @@ def test_document_update_retires_old_chunks(stack):
         assert f"{doc_id} v2" in ids(res) and f"{doc_id} v1" not in ids(res)
     assert any(c.startswith(f"{doc_id}:v1") for c in stale["dropped_stale"])
     assert ver_a != ver_b                                          # версия индекса меняется вместе с корпусом
+
+
+def test_document_withdrawn_when_no_current_version(stack):
+    """Все версии документа помечены устаревшими — документ пропадает из поиска, и в индексе флаг тоже снят."""
+    doc_id = "zw_" + uuid.uuid4().hex[:8]
+    v1 = {"document_id": doc_id, "version": 1, "title": "Тестовый срок ыыытест", "text": "Срок ыыытест равен 45 дней.",
+          "scope": "public", "tenant_id": None, "status": "current", "source_kind": "manual"}
+
+    async def fn(pool, q):
+        kb = KnowledgeBase(pool, q, "test_", CFG["index"])
+        await kb.ingest([v1])
+        a = await kb.search("срок ыыытест", "aurora", "user", HYBRID)
+        await kb.ingest([{**v1, "status": "obsolete"}])
+        return a, await kb.search("срок ыыытест", "aurora", "user", HYBRID), await kb.search("срок ыыытест равен 45", "aurora", "user", DENSE)
+    a, b, d = kb_run(fn)
+    assert f"{doc_id} v1" in ids(a)
+    for res in (b, d):
+        assert f"{doc_id} v1" not in ids(res)
+        assert not any(c.startswith(doc_id) for c in res["dropped_stale"])   # индекс не отстал, выкидывать нечего

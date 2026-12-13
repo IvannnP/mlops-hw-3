@@ -88,6 +88,8 @@ async def main():
         _, out, f = await chat(http, "alice", "Сколько дней хранятся журналы аудита?")
         show("7. Обновление документа", "до обновления 45 дней [demo_note v1], после — 180 дней [demo_note v2], старая версия не находится",
              f.get("sources"), a and "180" in out["text"] and "demo_note v2" in f.get("sources", []) and "demo_note v1" not in f.get("sources", []))
+        # убираем демо-документ из выдачи, чтобы он не мешал оценке на общем индексе
+        print(ingest([{**doc, "status": "obsolete"}, {**doc, "version": 2, "status": "obsolete", "text": "Журналы аудита NimbusDesk хранятся 180 дней."}]))
     print("\n8. Сравнение конфигураций и откат — отдельными командами (см. DEMO.md): make switch CONFIG=candidate / make switch CONFIG=baseline")
     print("\nИТОГ:", "все шаги сошлись" if OK else "есть расхождения")
     sys.exit(0 if OK else 1)

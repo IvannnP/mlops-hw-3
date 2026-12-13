@@ -54,6 +54,7 @@ make chat USER_ID=alice     # простой клиент в терминале
 | `make fault TYPE=lost_write_response_once COUNT=2 SPACE=demo1` | Включить управляемый сбой на стенде (ещё есть `http_500_once`, `stale_vector_memory`) |
 | `make tickets SPACE=demo1` | Показать новые обращения в доменном сервисе |
 | `make seed-file FILE=data/demo/demo_note_v2.jsonl` | Загрузить/обновить документы из своего файла |
+| `make demo-reset` | Убрать демо-документ из поиска после живого показа (чтобы не мешал оценке) |
 | `make trace-demo` | Снять показательные трассы в `results/traces/` |
 | `make load CONFIG=baseline CONCURRENCY=4` | Нагрузка: 3 запроса прогрева + 30 на заданном параллелизме → `results/load/` |
 | `make traces IDS="<request_id>=имя"` | Экспорт трасс в `results/traces/` |

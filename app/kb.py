@@ -157,6 +157,11 @@ class KnowledgeBase:
                                               points=qm.Filter(must=[doc_cond, ver_cond]), wait=True)
                 await self.qdrant.set_payload(self.collection, {"is_current": False},
                                               points=qm.Filter(must=[doc_cond], must_not=[ver_cond]), wait=True)
+            # документ без действующей версии (все версии отозваны) — убираем из поиска целиком
+            for doc_id in {d["document_id"] for d in docs} - set(current):
+                await c.execute("UPDATE kb_documents SET is_current=false WHERE document_id=$1", doc_id)
+                await self.qdrant.set_payload(self.collection, {"is_current": False}, wait=True, points=qm.Filter(
+                    must=[qm.FieldCondition(key="document_id", match=qm.MatchValue(value=doc_id))]))
             rows = await c.fetch("SELECT document_id, version, content_hash, is_current FROM kb_documents ORDER BY 1,2")
             corpus_hash = hashlib.sha256(json.dumps([list(r.values()) for r in rows]).encode()).hexdigest()[:12]
             version = f"kb-{corpus_hash}-{self.params_version}"

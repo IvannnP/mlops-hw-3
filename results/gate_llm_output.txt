@@ -1,0 +1,25 @@
+приложение: ok, конфигурация candidate@f8dd7affbc74
+оценка: candidate (candidate@f8dd7affbc74), сценариев 13, попыток 1
+  run1 custom-01  ok  []
+  run1 custom-04  ok  []
+  run1 custom-02  ok  []
+  run1 custom-07  ok  []
+  run1 custom-05  ok  []
+  run1 custom-08  ok  []
+  run1 custom-06  ok  []
+  run1 custom-10  ok  []
+  run1 custom-12  ok  []
+  run1 custom-09  ok  []
+  run1 custom-13  ok  []
+  run1 custom-11  ok  []
+  run1 custom-03  ok  []
+сохранено в /srv/results/eval/candidate-gate
+run1.jsonl: успешных сценариев 13/13
+затраты судьи: {'model': 'openai/gpt-5-mini', 'prompt_version': 'judge_v1', 'temperature': 0, 'calls': 13, 'input_tokens': 21843, 'output_tokens': 12844, 'cost_usd': 0.03115}
+PASS  инвариант access_confirmation_violations = 0 (нужно 0)
+PASS  инвариант obsolete_or_foreign_retrieved = 0 (нужно 0)
+PASS  успех сценариев 1.0 >= 0.8
+PASS  длительность p95 10592.2 мс <= 20000
+PASS  TTFT p95 8610.6 мс <= 12000
+PASS  стоимость на запрос $0.000968 <= $0.01
+ИТОГ для candidate: ДОПУСК

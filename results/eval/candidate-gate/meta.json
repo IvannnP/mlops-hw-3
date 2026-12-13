@@ -1,0 +1,17 @@
+{
+ "config": "candidate",
+ "config_version": "candidate@f8dd7affbc74",
+ "index_version": "kb-34150a62b528-7572973aa291",
+ "llm": {
+  "ok": true,
+  "configured": true,
+  "model": "anthropic/claude-haiku-5.5",
+  "base_url": "https://openrouter.ai/api/v1"
+ },
+ "suite": "gate",
+ "runs": 1,
+ "cases": 13,
+ "started_at": "2026-12-13T16:40:57.956450+00:00",
+ "git_commit": "b2f380c",
+ "finished_at": "2026-12-13T16:41:33.405613+00:00"
+}

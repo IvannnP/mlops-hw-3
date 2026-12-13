@@ -9,7 +9,7 @@ COMPOSE := docker compose
 GIT_COMMIT := $(shell git rev-parse --short HEAD 2>/dev/null)
 TOOLS := $(COMPOSE) run --rm -T -e GIT_COMMIT=$(GIT_COMMIT) tools
 
-.PHONY: fault tickets seed-file trace-demo release-check demo up health seed test gate eval compare load switch down clean chat logs gate-llm traces
+.PHONY: demo-reset fault tickets seed-file trace-demo release-check demo up health seed test gate eval compare load switch down clean chat logs gate-llm traces
 
 .env:
 	cp .env.example .env
@@ -81,6 +81,9 @@ tickets: ## показать новые обращения в доменном �
 
 seed-file: ## загрузить/обновить документы из файла: make seed-file FILE=data/demo/demo_note_v1.jsonl
 	$(TOOLS) python -m app.cli seed --file $(FILE)
+
+demo-reset: ## убрать демо-документ из выдачи (обе версии помечаются устаревшими), чтобы он не мешал оценке
+	$(TOOLS) python -m app.cli seed --file data/demo/demo_note_off.jsonl
 
 logs:
 	$(COMPOSE) logs -f --tail 100 app

@@ -50,7 +50,7 @@ class LLMClient:
     async def check(self) -> dict:
         """Бесплатная проверка доступности: у OpenRouter /key проверяет ключ и не тратит токены."""
         if not self.api_key:
-            return {"ok": False, "configured": False, "detail": "ключ LLM_API_KEY не задан"}
+            return {"ok": False, "configured": False, "detail": "ключ OPENROUTER_API_KEY не задан"}
         try:
             r = await self.http.get(self.base_url + "/key", headers=self._headers(), timeout=8)
             if r.status_code == 200:
