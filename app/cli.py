@@ -3,7 +3,9 @@
   python -m app.cli seed [--file data/knowledge.jsonl]
   python -m app.cli health
   python -m app.cli reindex-memory
-  python -m app.cli chat --user alice
+  python -m app.cli chat --user alice [--space demo]
+  python -m app.cli fault --type lost_write_response_once --count 2 [--space demo]
+  python -m app.cli tickets [--space demo]
 """
 import argparse
 import asyncio
@@ -48,6 +50,27 @@ def health() -> int:
     print(f"LLM (отдельно, на обязательные проверки не влияет): {'доступна' if llm['ok'] else 'НЕДОСТУПНА'} "
           f"{json.dumps({k: v for k, v in llm.items() if k != 'ok'}, ensure_ascii=False)}")
     return 0 if body["status"] == "ok" else 1
+
+
+def fault(type_: str, space: str, count: int):
+    """Включить управляемый сбой на стенде (нужен ADMIN_TOKEN и ENABLE_TEST_ADMIN=1)."""
+    admin = {"X-Admin-Token": os.environ.get("ADMIN_TOKEN", "")}
+    if type_ == "stale_vector_memory":
+        r = httpx.post(APP_URL + "/admin/faults", headers=admin, json={"space": space, "type": type_, "enabled": count > 0})
+    else:
+        r = httpx.post(os.environ.get("DOMAIN_URL", "http://localhost:8090") + "/_admin/faults", headers=admin,
+                       json={"space": space, "type": type_, "count": count})
+    print(r.status_code, r.text)
+
+
+def tickets(space: str):
+    """Новые обращения в доменном сервисе (служебный просмотр для демо)."""
+    r = httpx.get(os.environ.get("DOMAIN_URL", "http://localhost:8090") + "/_admin/tickets", params={"space": space},
+                  headers={"X-Admin-Token": os.environ.get("ADMIN_TOKEN", "")})
+    rows = r.json().get("tickets", [])
+    print(f"новых обращений в пространстве {space}: {len(rows)}")
+    for t in rows:
+        print(f"  {t['ticket_id']} {t['user_id']}/{t['tenant_id']} {t['service_id']} {t['priority']} {t['status']} | {t['subject']}")
 
 
 def iter_sse(resp):
@@ -133,6 +156,12 @@ def main():
     p.add_argument("--file", default=os.path.join(os.environ.get("DATA_DIR", "data"), "knowledge.jsonl"))
     sub.add_parser("health")
     sub.add_parser("reindex-memory")
+    p = sub.add_parser("fault")
+    p.add_argument("--type", required=True, choices=["lost_write_response_once", "http_500_once", "stale_vector_memory"])
+    p.add_argument("--space", default="main")
+    p.add_argument("--count", type=int, default=1)
+    p = sub.add_parser("tickets")
+    p.add_argument("--space", default="main")
     p = sub.add_parser("chat")
     p.add_argument("--user", default="alice")
     p.add_argument("--space", default=None)
@@ -144,6 +173,10 @@ def main():
     elif a.cmd == "reindex-memory":
         r = httpx.post(APP_URL + "/admin/reindex-memory", headers={"X-Admin-Token": os.environ.get("ADMIN_TOKEN", "")}, timeout=120)
         print(r.status_code, r.text)
+    elif a.cmd == "fault":
+        fault(a.type, a.space, a.count)
+    elif a.cmd == "tickets":
+        tickets(a.space)
     elif a.cmd == "chat":
         chat(a.user, a.space)
 

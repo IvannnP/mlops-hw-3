@@ -3,11 +3,13 @@ CONFIG ?= baseline
 CONCURRENCY ?= 4
 RUNS ?= 2
 USER_ID ?= alice
+SPACE ?= main
+COUNT ?= 1
 COMPOSE := docker compose
 GIT_COMMIT := $(shell git rev-parse --short HEAD 2>/dev/null)
 TOOLS := $(COMPOSE) run --rm -T -e GIT_COMMIT=$(GIT_COMMIT) tools
 
-.PHONY: trace-demo release-check demo up health seed test gate eval compare load switch down clean chat logs gate-llm traces
+.PHONY: fault tickets seed-file trace-demo release-check demo up health seed test gate eval compare load switch down clean chat logs gate-llm traces
 
 .env:
 	cp .env.example .env
@@ -68,8 +70,17 @@ release-check: ## критерии допуска по итоговым резу
 demo: ## живая демонстрация по шагам на настоящей модели (ожидаемое и фактическое)
 	$(TOOLS) python -m evalkit.demo
 
-chat: ## простой клиент: make chat USER_ID=alice
-	$(COMPOSE) run --rm tools python -m app.cli chat --user $(USER_ID)
+chat: ## простой клиент: make chat USER_ID=alice [SPACE=demo]
+	$(COMPOSE) run --rm tools python -m app.cli chat --user $(USER_ID) --space $(SPACE)
+
+fault: ## включить сбой на стенде: make fault TYPE=lost_write_response_once COUNT=2 [SPACE=demo]
+	$(TOOLS) python -m app.cli fault --type $(TYPE) --count $(COUNT) --space $(SPACE)
+
+tickets: ## показать новые обращения в доменном сервисе: make tickets [SPACE=demo]
+	$(TOOLS) python -m app.cli tickets --space $(SPACE)
+
+seed-file: ## загрузить/обновить документы из файла: make seed-file FILE=data/demo/demo_note_v1.jsonl
+	$(TOOLS) python -m app.cli seed --file $(FILE)
 
 logs:
 	$(COMPOSE) logs -f --tail 100 app

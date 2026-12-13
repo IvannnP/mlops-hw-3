@@ -50,6 +50,10 @@ make chat USER_ID=alice     # простой клиент в терминале
 | `make gate-llm CONFIG=candidate` | Ручной этап с настоящей LLM: компактный набор + критерии из `configs/release_gate.yaml` |
 | `make release-check CONFIG=candidate` | Критерии допуска по уже сохранённым итоговым результатам, со сравнением с baseline |
 | `make demo` | Живая демонстрация по шагам на настоящей модели, см. [DEMO.md](DEMO.md) |
+| `make chat USER_ID=alice SPACE=demo1` | Клиент в терминале. `SPACE` — отдельное пространство данных для демо (по умолчанию `main`) |
+| `make fault TYPE=lost_write_response_once COUNT=2 SPACE=demo1` | Включить управляемый сбой на стенде (ещё есть `http_500_once`, `stale_vector_memory`) |
+| `make tickets SPACE=demo1` | Показать новые обращения в доменном сервисе |
+| `make seed-file FILE=data/demo/demo_note_v2.jsonl` | Загрузить/обновить документы из своего файла |
 | `make trace-demo` | Снять показательные трассы в `results/traces/` |
 | `make load CONFIG=baseline CONCURRENCY=4` | Нагрузка: 3 запроса прогрева + 30 на заданном параллелизме → `results/load/` |
 | `make traces IDS="<request_id>=имя"` | Экспорт трасс в `results/traces/` |

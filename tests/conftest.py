@@ -202,3 +202,18 @@ def stack():
 def space(stack):
     httpx.post(stack.mock.url + "/_control/reset")
     return "t-" + uuid.uuid4().hex[:12]
+
+
+@pytest.hookimpl(trylast=True)
+def pytest_unconfigure(config):
+    """Серверы стенда крутятся в фоновых потоках, и при обычном завершении интерпретатора
+    процесс изредка падал с кодом 139 уже после итогов (нативные потоки onnxruntime).
+    Поэтому выходим сразу, с тем же кодом, что посчитал pytest."""
+    import sys
+    sys.stdout.flush()
+    sys.stderr.flush()
+    os._exit(int(getattr(config, "_exit_code", 0)))
+
+
+def pytest_sessionfinish(session, exitstatus):
+    session.config._exit_code = exitstatus

@@ -295,7 +295,7 @@ Baseline тоже проходит (`release_check_baseline.txt`, успех 0.9
 | Трассы | `results/traces/01…06_*.json`; Jaeger http://localhost:16686 | `make trace-demo`, `make traces IDS="<request_id>=имя"` |
 | Проверка перед выпуском | `results/gate_output.txt` | `make gate` |
 | Переключение и откат | `results/switch_rollback.txt` | `make switch CONFIG=...` |
-| Демонстрация | `DEMO.md`, вывод — `results/demo_output.txt` | `make demo` |
+| Демонстрация | `DEMO.md` — сценарий живого показа с командами и ожидаемым результатом (видео нет), вывод автоматического варианта — `results/demo_output.txt` | руками по `DEMO.md` или `make demo` |
 | Свои сценарии | `data/cases_custom.jsonl` | — |
 | Конфигурации и подсказки | `configs/`, `prompts/` | — |
 
